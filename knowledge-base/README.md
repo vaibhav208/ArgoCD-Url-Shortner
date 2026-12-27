@@ -20,4 +20,6 @@ Read in this order. Skim the reference tables now; we will revisit each term whe
 
 16. [Local delivery](16-local-delivery.md)
 
+17. [One-command setup](17-setup.md)
+
 Track verified work in chapter 8 and failures in chapter 9.

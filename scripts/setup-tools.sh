@@ -17,8 +17,8 @@ install_tool() (
   trap 'rm -rf "$tmp"' EXIT
   cd "$tmp"
   file=${url##*/}
-  curl -fsSL --retry 3 "$url" -o "$file"
-  curl -fsSL --retry 3 "$sums" -o sums
+  curl -fsSL --connect-timeout 15 --retry 3 "$url" -o "$file"
+  curl -fsSL --connect-timeout 15 --retry 3 "$sums" -o sums
   expected=$(awk -v f="$file" 'NF==1 || $2==f || $2=="*"f {print $1}' sums)
   [[ $expected =~ ^[0-9a-f]{64}$ ]] || { echo "Missing checksum for $file" >&2; exit 1; }
   if command -v sha256sum >/dev/null; then
@@ -29,7 +29,7 @@ install_tool() (
   if [[ -n $member ]]; then tar -xzf "$file" "$member"; file=$member; fi
   install -m 755 "$file" "$bin/$name"
 )
-kind_url=https://kind.sigs.k8s.io/dl/v0.33.0/kind-$os-$arch
+kind_url=https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-$os-$arch
 kubectl_url=https://dl.k8s.io/release/v1.35.0/bin/$os/$arch/kubectl
 helm_url=https://get.helm.sh/helm-v3.18.6-$os-$arch.tar.gz
 release=https://github.com/bitnami-labs/sealed-secrets/releases/download/v0.30.0

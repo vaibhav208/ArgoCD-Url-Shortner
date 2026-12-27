@@ -13,7 +13,8 @@ def initialize():
     for ns in ("dev", "staging", "prod"):
         directory = Path("overlays", ns)
         db, connection = directory / "postgres.yaml", directory / "connection.yaml"
-        if all(sp.run([*client, "--validate"], input=p.read_bytes(),
+        if all(b"kind: SealedSecret" in p.read_bytes() and
+               sp.run([*client, "--validate"], input=p.read_bytes(),
                       stderr=sp.PIPE).returncode == 0 for p in (db, connection)):
             continue
         existing = run("kubectl", "--context", "kind-gitops", "-n", ns, "get",

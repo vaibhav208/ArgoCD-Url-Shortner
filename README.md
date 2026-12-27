@@ -2,10 +2,20 @@
 
 [Application source](https://github.com/vaibhav208/url-shortener) · [Knowledge base](knowledge-base/README.md) · [Progress](knowledge-base/08-phases.md)
 
-Keep this repo next to the application checkout named `url-shortener`.
-The examples use `git clone https://github.com/vaibhav208/ArgoCD-Url-Shortner.git url-shortener-config`.
-Run commands from here with Docker, kind, kubectl, Helm 3, Git, Python 3 and Bash.
-The lab is local. Even prod runs in a namespace on the same laptop.
+## Start the local lab
+
+Run from a clean checkout of this repo on main with Docker running, Compose
+2.24.4+, Bash, Python 3, curl, OpenSSL, tar and a configured Git identity.
+
+```bash
+bash scripts/setup.sh
+```
+
+When verification passes, open http://gateway.localhost:8880/.
+Setup clones the app into `../url-shortener` if missing, prepares the local
+cluster and registry, and tests dev, staging and prod on this machine.
+It switches kubectl to kind-gitops and may commit encrypted credentials locally.
+See [first run and recovery](knowledge-base/17-setup.md) before reusing an existing cluster.
 
 ## Local delivery
 
@@ -42,7 +52,7 @@ kubectl --context kind-gitops -n dev port-forward svc/frontend 8081:8080
 For Argo CD use `kubectl --context kind-gitops -n argocd port-forward svc/argocd-server 8090:443`
 and open https://localhost:8090. Keep admin credentials private.
 
-## Fresh kind installation
+## Recovery with the original sealing key
 
 The six SealedSecrets are tied to the local controller. Restore the private
 key backup to ../.lab-backup/keys.enc first. This recovery path requires Swift and the original macOS Keychain item. Never commit or publish key material.
