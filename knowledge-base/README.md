@@ -18,4 +18,6 @@ Read in this order. Skim the reference tables now; we will revisit each term whe
 14. [Operations and recovery](14-operations.md)
 15. [GitHub delivery, identity and recovery](15-rebuild.md)
 
+16. [Local delivery](16-local-delivery.md)
+
 Track verified work in chapter 8 and failures in chapter 9.

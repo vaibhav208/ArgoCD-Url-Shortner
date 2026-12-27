@@ -38,9 +38,9 @@ The exact URL paths are decided when we write the API.
 ## How a change gets deployed
 
 ```
-git push (app repo)
+git commit (app repo)
    |
-GitHub Actions: test -> build image -> push to GitHub Container Registry
+scripts/deliver.sh dev -> build -> test -> publish to localhost:5001
    |
 Pipeline writes the new image tag into the config repo (dev)
    |
@@ -49,7 +49,7 @@ Argo CD notices Git differs from the cluster
 Argo CD applies the change; Kubernetes does a rolling update
 ```
 
-Promotion to staging and prod is a **pull request** that reuses the same image. You build once and deploy that exact image everywhere, so what you tested is what you release.
+Promotion to staging and prod is a **local overlay commit** that reuses the same image. You build once and deploy that exact image everywhere, so what you tested is what you release.
 
 ## Push and pull deployment
 

@@ -14,3 +14,8 @@ ip=$(docker inspect -f '{{.NetworkSettings.Networks.kind.IPAddress}}' shortener-
 [[ "$ip" =~ ^[0-9.]+$ ]]
 sed "s|https://github.com/vaibhav208/ArgoCD-Url-Shortner.git|git://$ip/config.git|g" bootstrap/root.yaml |
   kubectl --context "${CONTEXT:-kind-gitops}" apply -f -
+# Reconnect the optional revision lab after the server gets a new Docker IP.
+if kubectl --context "${CONTEXT:-kind-gitops}" -n argocd get app revision-demo >/dev/null 2>&1; then
+  sed "s|repoURL: .*|repoURL: git://$ip/config.git|" bootstrap/revision.yaml |
+    kubectl --context "${CONTEXT:-kind-gitops}" apply -f -
+fi

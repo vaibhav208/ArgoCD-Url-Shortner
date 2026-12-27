@@ -14,8 +14,8 @@
 | Kustomize | Base YAML plus per-environment changes, no templates | dev, staging, prod without copying files |
 | Helm | Package manager using templated charts | Installing third-party software; comparing with Kustomize |
 | Git and GitHub | Version control and hosting | The source of truth |
-| GitHub Actions | CI pipelines | Test, build, push |
-| GitHub Container Registry | Stores images | Cluster pulls from here |
+| Local Bash scripts | Delivery pipeline | Test, build, push |
+| Local registry on port 5001 | Stores images | Cluster pulls from here |
 | Traefik | Ingress and Gateway controller | Traffic into the cluster |
 | Nginx | Web server and reverse proxy | Frontend |
 | Squid | Forward proxy | Controlled traffic out of the cluster |

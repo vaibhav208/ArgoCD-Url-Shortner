@@ -58,3 +58,11 @@ Dex accepted the student identity, but the API server tried to fetch the issuer
 configuration through its own loopback interface on port 8090. Restarting the
 API server after the Dex rollout loaded the provider configuration. The Chrome
 test then saw only shortener-dev. The identity script now waits for both rollouts.
+
+## A local image had two names
+
+After switching from kind load to the local registry, containerd reported an
+older import alias for the API. The Pod spec requested localhost:5001. The
+runtime reported both names for the same content. scripts/verify-local.py
+checks the requested reference, the actual Pod image ID and the registry
+manifest and config digests. All three environments matched.

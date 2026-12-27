@@ -32,3 +32,4 @@ if ! git diff --quiet -- "$file"; then
   git commit --only -m "Deploy local images to $env" -- "$file"
 fi
 bash scripts/check.sh "$env"
+python3 scripts/verify-local.py "$env"

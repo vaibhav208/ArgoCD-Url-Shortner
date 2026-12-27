@@ -68,12 +68,13 @@ The [dev lab](12-phase-3-dev.md) also uses overlays and sync waves from phase 5.
 
 ## Phase 6: Environments and pipeline
 - [x] 6.1 dev, staging, prod with resource quotas
-- [ ] 6.2 Private repositories and webhooks
-- [ ] 6.3 GitHub Actions: test, build `arm64` image, push
-- [ ] 6.4 Pipeline updates the dev image tag
-- [ ] 6.5 Promote to staging and prod by pull request
+- [x] 6.2 Local read-only Git and loopback registry
+- [x] 6.3 Test and publish the three application images locally
+- [x] 6.4 Update the dev tag from the application commit
+- [x] 6.5 Promote through staging and prod using local Git commits
 
-**Done when:** a code change reaches dev with no manual `kubectl`.
+**Done when** the same tested images run in all three namespaces. See [local delivery](16-local-delivery.md).
+Hosted Actions, webhooks and GitHub PRs are outside the local lab.
 
 ## Phase 7: Security and scheduling
 - [x] 7.1 Sealed Secrets, and back up its key
@@ -98,7 +99,7 @@ The [dev lab](12-phase-3-dev.md) also uses overlays and sync waves from phase 5.
 
 ## Scope of verification
 
-See [operations and recovery](14-operations.md). Checked release steps use isolated synthetic traffic. A second cluster recovered staging. The three-node rebuild recovered all environments. HA was tested on the rebuild cluster and the upgrade drill used Traefik. Hosted CI and PR delivery remain open. The project, sync window and observer permissions are configured. The finalizer drill succeeded. A temporary deny window blocked the test Application until removal. A local Dex student login was tested in Chrome. It could see only the dev Application.
+See [operations and recovery](14-operations.md). Checked release steps use isolated synthetic traffic. A second cluster recovered staging. The three-node rebuild recovered all environments. HA was tested on the rebuild cluster and the upgrade drill used Traefik. The local workflow replaces the hosted CI and PR exercises. The project, sync window and observer permissions are configured. The finalizer drill succeeded. A temporary deny window blocked the test Application until removal. A local Dex student login was tested in Chrome. It could see only the dev Application.
 
 ## Break-it exercises
 
