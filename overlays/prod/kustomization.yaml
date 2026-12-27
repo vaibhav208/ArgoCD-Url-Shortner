@@ -7,8 +7,11 @@ resources:
   - ../../base
 images:
   - name: shortener/api
-    newTag: dev-v1
+    newName: localhost:5001/shortener/api
+    newTag: "ecef4b6b2a4d4377515e837d2b15c8a09fa5dd88"
   - name: shortener/worker
-    newTag: dev-v1
+    newName: localhost:5001/shortener/worker
+    newTag: "ecef4b6b2a4d4377515e837d2b15c8a09fa5dd88"
   - name: shortener/frontend
-    newTag: dev-v1
+    newName: localhost:5001/shortener/frontend
+    newTag: "ecef4b6b2a4d4377515e837d2b15c8a09fa5dd88"
