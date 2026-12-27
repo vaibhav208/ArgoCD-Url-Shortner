@@ -5,11 +5,16 @@ cd "$(dirname "$0")/.."
 k() { kubectl --context "${CONTEXT:-kind-gitops}" "$@"; }
 k get namespace argocd
 if ! k -n kube-system get deployment sealed-secrets-controller >/dev/null 2>&1; then
-  test -s ../.lab-backup/keys.enc || { echo "Missing local Sealed Secrets recovery key" >&2; exit 1; }
-  swift scripts/vault.swift decrypt < ../.lab-backup/keys.enc | k create -f -
+  if [[ ${1:-} != --local-setup ]]; then
+    test -s ../.lab-backup/keys.enc || { echo "Missing local Sealed Secrets recovery key" >&2; exit 1; }
+    swift scripts/vault.swift decrypt < ../.lab-backup/keys.enc | k create -f -
+  fi
   k apply -f https://github.com/bitnami-labs/sealed-secrets/releases/download/v0.30.0/controller.yaml
 fi
 k -n kube-system rollout status deployment/sealed-secrets-controller --timeout=360s
+if [[ ${1:-} == --local-setup ]]; then
+  python3 scripts/init-secrets.py
+fi
 k apply -k platform/metrics
 k apply -f platform/security
 k create namespace lab-logs --dry-run=client -o yaml | k apply -f -
