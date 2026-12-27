@@ -15,8 +15,13 @@ k apply -f platform/security
 k create namespace lab-logs --dry-run=client -o yaml | k apply -f -
 k -n lab-logs apply -f platform/logs
 bash scripts/traffic.sh
+# Keep the original dev-v1 images for the standalone operations drills.
 bash scripts/images.sh
-if [[ ${GIT_SOURCE:-github} == local ]]; then
+bash scripts/local-registry.sh
+for sha in $(awk '/newTag:/ {gsub(/"/,"",$2); print $2}' overlays/*/kustomization.yaml | sort -u); do
+  bash scripts/publish-local.sh "$sha"
+done
+if [[ ${GIT_SOURCE:-local} == local ]]; then
   bash scripts/local.sh
 else
   source scripts/source.sh

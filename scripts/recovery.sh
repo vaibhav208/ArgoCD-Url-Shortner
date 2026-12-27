@@ -12,6 +12,7 @@ else
 fi
 k() { kubectl --context kind-shortener-dr "$@"; }
 k get nodes
+KIND_CLUSTER=shortener-dr bash scripts/local-registry.sh
 kind load docker-image --name shortener-dr shortener/api:dev-v1 shortener/frontend:dev-v1 shortener/worker:dev-v1
 k apply -f platform/security
 k apply -k platform/metrics

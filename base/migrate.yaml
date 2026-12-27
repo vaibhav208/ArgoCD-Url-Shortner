@@ -15,7 +15,7 @@ spec:
       containers:
         - name: migrate
           image: shortener/api
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
           command: [python, migrate.py]
           envFrom:
             - secretRef:

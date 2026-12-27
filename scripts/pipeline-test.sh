@@ -2,7 +2,7 @@
 # Exercise the branch and review flow entirely in disposable local repositories.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-sha=$(git -C ../url-shortener rev-parse HEAD)
+sha=0123456789abcdef0123456789abcdef01234567
 lab=$(mktemp -d)
 trap 'rm -rf "$lab"' EXIT
 git clone -q --bare --no-local . "$lab/config.git"
@@ -10,7 +10,7 @@ git clone -q "$lab/config.git" "$lab/reviewer"
 cd "$lab/reviewer"
 git config user.name lab
 git config user.email lab@example.invalid
-bash scripts/registry.sh vaibhav208/url-shortener "$sha"
+bash scripts/registry.sh "$sha"
 git commit -qam 'Update dev'
 git push -q origin main
 for env in staging prod; do
@@ -25,6 +25,6 @@ for env in staging prod; do
 done
 for env in dev staging prod; do
   rendered=$(kubectl kustomize "overlays/$env")
-  [[ $(grep -c "image: ghcr.io/vaibhav208/url-shortener/.*:$sha" <<< "$rendered") == 6 ]]
+  [[ $(grep -c "image: localhost:5001/shortener/.*:$sha" <<< "$rendered") == 6 ]]
   echo "$env verified $sha"
 done

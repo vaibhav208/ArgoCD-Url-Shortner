@@ -1,34 +1,22 @@
 #!/usr/bin/env bash
+# Select a locally published version for dev. No registry credentials required.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-[[ $1 =~ ^[a-z0-9._-]+/[a-z0-9._-]+$ && $2 =~ ^[a-f0-9]{40}$ ]]
-python3 - "$1" "$2" <<'PY'
+[[ ${1:-} =~ ^[a-f0-9]{40}$ ]] || { echo "Expected a full app commit SHA" >&2; exit 1; }
+python3 - "$1" <<'PY'
 from pathlib import Path
-import re,sys,json
-p=Path("overlays/dev/kustomization.yaml")
-s=p.read_text()
-s,n=re.subn(r"  - name: shortener/(\w+)\n(?:    newName: .*\n)?    newTag: .*",lambda m:f"  - name: shortener/{m[1]}\n    newName: ghcr.io/{sys.argv[1]}/{m[1]}\n    newTag: {json.dumps(sys.argv[2])}",s)
-assert n==3
-if 'patches:' not in s:
-    s+='''patches:
-  - target:
-      kind: Deployment|Job
-      name: api|worker|frontend|migrate
-    patch: |-
-      - op: replace
-        path: /spec/template/spec/containers/0/imagePullPolicy
-        value: IfNotPresent
-  - target:
-      kind: Deployment
-      name: frontend
-    patch: |-
-      - op: replace
-        path: /spec/template/spec/initContainers/0/imagePullPolicy
-        value: IfNotPresent
-      - op: replace
-        path: /spec/template/spec/initContainers/1/imagePullPolicy
-        value: IfNotPresent
-'''
-p.write_text(s)
+import re,sys
+
+path = Path("overlays/dev/kustomization.yaml")
+def image(match):
+    name = match[1]
+    return (f"  - name: shortener/{name}\n"
+            f"    newName: localhost:5001/shortener/{name}\n"
+            f'    newTag: "{sys.argv[1]}"')
+text, count = re.subn(r"  - name: shortener/(\w+)\n(?:    newName: .*\n)?    newTag: .*",
+                      image, path.read_text())
+if count != 3:
+    raise ValueError("Expected three application images")
+path.write_text(text)
 PY
 kubectl kustomize overlays/dev >/dev/null

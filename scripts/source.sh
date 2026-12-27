@@ -1,5 +1,5 @@
-# Shared by bootstrap and lab exercises. Hosted Git is the default.
-case "${GIT_SOURCE:-github}" in
+# Shared by bootstrap and lab exercises. The local Git server is the default.
+case "${GIT_SOURCE:-local}" in
   github) repo=$(awk '/repoURL:/ {print $NF;exit}' bootstrap/root.yaml) ;;
   local)
     ip=$(docker inspect -f '{{.NetworkSettings.Networks.kind.IPAddress}}' shortener-config-git)

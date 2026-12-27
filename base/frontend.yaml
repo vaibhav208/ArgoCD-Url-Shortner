@@ -39,7 +39,7 @@ spec:
             requests: {cpu: 50m, memory: 64Mi}
             limits: {cpu: 500m, memory: 256Mi}
           image: shortener/frontend
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
           readinessProbe:
@@ -57,7 +57,7 @@ spec:
             requests: {cpu: 50m, memory: 64Mi}
             limits: {cpu: 500m, memory: 256Mi}
           image: shortener/frontend
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
           command: [nginx, -t]
         - name: local-monitor
           securityContext:
@@ -68,6 +68,6 @@ spec:
             requests: {cpu: 50m, memory: 64Mi}
             limits: {cpu: 500m, memory: 256Mi}
           image: shortener/frontend
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
           restartPolicy: Always
           command: [sh, -c, 'while sleep 30; do wget -qO /dev/null http://127.0.0.1:8080/ && echo "Frontend reachable" || echo "Frontend unavailable"; done']
