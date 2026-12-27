@@ -16,5 +16,6 @@ Read in this order. Skim the reference tables now; we will revisit each term whe
 12. [Phase 3: first Git deployment](12-phase-3-dev.md)
 13. [Local lab record](13-lab.md)
 14. [Operations and recovery](14-operations.md)
+15. [GitHub delivery, identity and recovery](15-rebuild.md)
 
 Track verified work in chapter 8 and failures in chapter 9.

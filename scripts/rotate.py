@@ -32,6 +32,11 @@ def rotate(ns, dr):
     clients = [["kubectl", "--context", "kind-gitops", "-n", ns]]
     if ns == "staging":
         clients.append(["kubectl", "--kubeconfig", dr, "-n", ns])
+    for client in clients:
+        source = run(*client[:-2], "-n", "argocd", "get", "app", "shortener-" + ns,
+                     "-o", "jsonpath={.spec.source.repoURL}")
+        if not source.startswith(b"git://"):
+            raise RuntimeError("This offline rotation drill requires local Git in both labs")
     password = secrets.token_hex(32)
     path = Path("overlays") / ns
     db = seal(ns, "postgres", dict(POSTGRES_DB="shortener", POSTGRES_USER="app",

@@ -7,6 +7,13 @@ The examples use `git clone https://github.com/vaibhav208/ArgoCD-Url-Shortner.gi
 Run commands from here with Docker, kind, kubectl, Helm 3, Git, Python 3 and Bash.
 The lab is local. Even prod runs in a namespace on the same laptop.
 
+## GitHub deployment
+
+The primary lab follows main in [ArgoCD-Url-Shortner](https://github.com/vaibhav208/ArgoCD-Url-Shortner).
+The local checkout is named url-shortener-config. Push a reviewed change before
+running the checks against the hosted source. The cluster still uses locally
+loaded ARM64 images. See [the recovery and identity lab](knowledge-base/15-rebuild.md).
+
 ## Existing installation
 
 ```bash
@@ -39,6 +46,7 @@ kubectl --context kind-gitops apply -n argocd --server-side --force-conflicts -f
 bash scripts/bootstrap.sh
 bash scripts/operations.sh
 bash scripts/extensions.sh
+kubectl --context kind-gitops apply -f bootstrap/root.yaml -f bootstrap/revision.yaml
 ```
 
 The bootstrap installs cluster dependencies and builds local dev-v1 images.
@@ -71,7 +79,7 @@ Git container and local images. It leaves your kubectl context alone. To inspect
 the drill use a temporary kubeconfig from `kind get kubeconfig --name shortener-dr`.
 Deleting a kind cluster destroys node-local volumes.
 
-## Future hosted workflow
+## Optional hosted image workflow
 
 The application repo contains a manual Actions workflow. Before running it,
 configure CONFIG_REPO_TOKEN scoped to config contents,

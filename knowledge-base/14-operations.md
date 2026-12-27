@@ -53,8 +53,7 @@ Run `bash scripts/failure-lab.sh` after installing the revision plugin. It creat
 a temporary namespace, captures a real startup exception, fixes an unavailable
 image and checks that the Application finalizer removes its ConfigMap before
 namespace cleanup. A temporary PreferNoSchedule taint on gitops-worker matched
-the API toleration and was removed. Node drain was a server dry run because
-node-local storage prevents automatic database migration.
+the API toleration and was removed. The initial drain was a dry run. A later recovery drill actually drained a worker before restoring its databases.
 
 The sole orphan warning in dev was shortener-tls. The resource tree confirmed
 that both sealed credentials were healthy. The project ignores only the named

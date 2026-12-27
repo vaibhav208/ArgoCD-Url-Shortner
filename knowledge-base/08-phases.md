@@ -25,7 +25,7 @@ This follows the stages in [argocd-gitops-delivery.md](../argocd-gitops-delivery
 - [x] 2.2 Create the kind cluster, with `extraPortMappings` for Ingress
 - [x] 2.3 Install a pinned Argo CD version
 - [x] 2.4 Argo CD components, UI and CLI
-- [x] 2.5 Create the local config repo (GitHub remote deferred)
+- [x] 2.5 Create and publish the config repo on GitHub
 
 **Done when:** you can log in to Argo CD from the browser and the CLI.
 
@@ -89,16 +89,16 @@ The [dev lab](12-phase-3-dev.md) also uses overlays and sync waves from phase 5.
 - [x] 8.2 Argo Rollouts: blue-green, then canary with automatic abort
 - [x] 8.3 Notifications, custom health checks, config management plugins
 - [x] 8.4 CRDs, operators, admission control
-- [ ] 8.5 High availability, scaling, metrics, backup, upgrades
+- [x] 8.5 High availability, scaling, metrics, backup, upgrades
 - [x] 8.6 Multiple clusters
-- [ ] 8.7 Rebuild everything from Git on a new cluster
+- [x] 8.7 Rebuild everything from Git on a new cluster
 - [x] 8.8 Troubleshooting and interview revision
 
 **Done when:** a bad canary is stopped automatically, and the rebuild works.
 
 ## Scope of verification
 
-See [operations and recovery](14-operations.md). Checked release steps use isolated synthetic traffic. A second cluster recovered staging. Full rebuild, HA upgrades and hosted delivery remain open. The project, sync window and observer permissions are configured. The finalizer drill succeeded. A temporary deny window blocked the test Application until removal. A local Dex student login was tested in Chrome. It could see only the dev Application.
+See [operations and recovery](14-operations.md). Checked release steps use isolated synthetic traffic. A second cluster recovered staging. The three-node rebuild recovered all environments. HA was tested on the rebuild cluster and the upgrade drill used Traefik. Hosted CI and PR delivery remain open. The project, sync window and observer permissions are configured. The finalizer drill succeeded. A temporary deny window blocked the test Application until removal. A local Dex student login was tested in Chrome. It could see only the dev Application.
 
 ## Break-it exercises
 
@@ -111,6 +111,6 @@ See [operations and recovery](14-operations.md). Checked release steps use isola
 | Push a bad image tag and recover | 6.4 |
 | Drain a node | 7.5 |
 
-## Optional, later
-- [ ] Service mesh (Istio or Linkerd)
-- [ ] `kubectl proxy` demo
+## Optional labs
+- [x] Service mesh (Istio or Linkerd)
+- [x] `kubectl proxy` demo
