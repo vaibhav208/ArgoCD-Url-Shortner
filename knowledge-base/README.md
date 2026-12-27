@@ -1,5 +1,7 @@
 # Knowledge base
 
+Start with [the project summary](Summary.md), then follow [Argo CD](18-argocd-flow.md), [the Kubernetes file guide](19-kubernetes-files.md) and [Squid](20-squid.md).
+
 Read in this order. Skim the reference tables now; we will revisit each term when we use it.
 
 1. [What we are building](01-what-we-are-building.md)
