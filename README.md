@@ -46,14 +46,19 @@ kubectl --context kind-gitops apply -n argocd --server-side --force-conflicts -f
 bash scripts/bootstrap.sh
 bash scripts/operations.sh
 bash scripts/extensions.sh
-kubectl --context kind-gitops apply -f bootstrap/root.yaml -f bootstrap/revision.yaml
 ```
 
 The bootstrap installs cluster dependencies and builds local dev-v1 images.
-It serves committed main read-only inside Docker's kind network. Use only
-on a trusted lab network. Containers there can read repository history.
-Run scripts/local.sh again after a server IP change, then scripts/extensions.sh.
-Cluster dependencies are bootstrapped separately from the app tree.
+The default source is GitHub. For an offline exercise, export GIT_SOURCE=local
+before bootstrap. This serves committed main read-only inside Docker's kind
+network. Use it only on a trusted lab network because containers there can read
+the repository history. To switch back, unset GIT_SOURCE and apply both
+bootstrap/root.yaml and bootstrap/revision.yaml.
+
+To restore an empty primary database set from a snapshot, run
+`bash scripts/restore-snapshot.sh ../.lab-backup/snapshot.REPLACE gitops`
+before creating links. The default restore target remains the rebuild cluster.
+The restore checks each database and refuses to import over existing links.
 
 ## Layout and changes
 
@@ -74,8 +79,8 @@ bash scripts/recovery.sh
 
 Restore-test restores a fresh dev dump into an isolated temporary PostgreSQL server.
 Release-test uses synthetic HTTP traffic in release-lab. It resets the active color before each run. Recovery creates or reuses a separate single-node shortener-dr
-cluster and deploys staging from local Git. It requires the backup key, the primary
-Git container and local images. It leaves your kubectl context alone. To inspect
+cluster and deploys staging from GitHub. It requires the backup key and
+local images. It leaves your kubectl context alone. To inspect
 the drill use a temporary kubeconfig from `kind get kubeconfig --name shortener-dr`.
 Deleting a kind cluster destroys node-local volumes.
 

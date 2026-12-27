@@ -4,10 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 k() { kubectl --context kind-gitops "$@"; }
 ns="drill-$(date +%s)"
-ip=$(docker inspect -f '{{.NetworkSettings.Networks.kind.IPAddress}}' shortener-config-git)
-[[ "$ip" =~ ^[0-9.]+$ ]]
+source scripts/source.sh
 k create ns "$ns"
-sed -e "s|repoURL: .*|repoURL: git://$ip/config.git|" -e "s/revision-demo/$ns/" \
+sed -e "s|repoURL: .*|repoURL: $repo|" -e "s/revision-demo/$ns/" \
     -e "s/namespace: release-lab/namespace: $ns/" -e '/  annotations:/d' \
     -e 's@    notifications.*@  finalizers: [resources-finalizer.argocd.argoproj.io]@' bootstrap/revision.yaml |
     k apply -f -

@@ -23,9 +23,8 @@ k -n kube-system rollout status deploy/sealed-secrets-controller --timeout=180s
 k create ns argocd --dry-run=client -o yaml | k apply -f -
 k apply -n argocd --server-side -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
 k -n argocd rollout status sts/argocd-application-controller --timeout=240s
-ip=$(docker inspect -f '{{.NetworkSettings.Networks.kind.IPAddress}}' shortener-config-git)
-[[ "$ip" =~ ^[0-9.]+$ ]]
-helm template fleet --set repo="git://$ip/config.git" --show-only templates/dev.yaml |
+source scripts/source.sh
+helm template fleet --set repo="$repo" --show-only templates/dev.yaml |
   sed 's/project: shortener/project: default/;s/shortener-dev/shortener-staging/;s@overlays/dev@overlays/staging@;s/namespace: dev/namespace: staging/' |
   k apply -f -
 k -n argocd wait --for=jsonpath='{.status.sync.status}'=Synced app/shortener-staging --timeout=300s

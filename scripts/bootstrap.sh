@@ -16,4 +16,9 @@ k create namespace lab-logs --dry-run=client -o yaml | k apply -f -
 k -n lab-logs apply -f platform/logs
 bash scripts/traffic.sh
 bash scripts/images.sh
-bash scripts/local.sh
+if [[ ${GIT_SOURCE:-github} == local ]]; then
+  bash scripts/local.sh
+else
+  source scripts/source.sh
+  k apply -f bootstrap/root.yaml
+fi

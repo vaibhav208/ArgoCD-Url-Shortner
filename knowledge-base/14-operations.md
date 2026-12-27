@@ -37,7 +37,7 @@ One API replica landed on each worker per environment. DB and Redis are singleto
 - Run `bash scripts/operations.sh` for Prometheus and Argo Rollouts. Prometheus retention is six hours on ephemeral storage.
 - In release-lab, active and preview Services initially select different revisions during a blue-green update. Promotion changes the active selector. In the canary test a synthetic HTTP server responds 500. Prometheus reported a failure ratio of 1. The Rollout aborted and returned to Healthy after reapplying stable. This exercise does not send real shortener traffic through a canary.
 - Run `bash scripts/extensions.sh` to add the revision plugin, SealedSecret health check and cluster-internal notification receiver. Compare `kubectl -n release-lab get cm build-info -o yaml` with `kubectl -n release-lab logs deploy/receiver`. A matching commit and HTTP 204 confirm delivery.
-- Run `bash scripts/recovery.sh` to create a second single-node kind cluster, restore the controller key, install Argo CD and sync staging. The fresh database passed the link test. This checks independent controllers using the same Git source. It does not recreate every platform service or restore the primary database.
+- Run `bash scripts/recovery.sh` to create a second single-node kind cluster, restore the controller key, install Argo CD and sync staging from GitHub by default. The fresh database passed the link test. This checks independent controllers using the same Git source. It does not recreate every platform service or restore the primary database.
 
 ## Interview practice
 

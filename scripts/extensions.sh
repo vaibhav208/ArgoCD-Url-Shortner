@@ -9,8 +9,7 @@ k -n argocd patch configmap argocd-notifications-cm --patch-file platform/argocd
 k -n argocd patch deploy argocd-repo-server --patch-file platform/argocd/repo.patch
 k -n argocd rollout status deploy/argocd-repo-server --timeout=120s
 k -n release-lab rollout status deploy/receiver --timeout=120s
-ip=$(docker inspect -f '{{.NetworkSettings.Networks.kind.IPAddress}}' shortener-config-git)
-[[ "$ip" =~ ^[0-9.]+$ ]]
-sed "s|repoURL: .*|repoURL: git://$ip/config.git|" bootstrap/revision.yaml | k apply -f -
+source scripts/source.sh
+sed "s|repoURL: .*|repoURL: $repo|" bootstrap/revision.yaml | k apply -f -
 k -n argocd wait --for=jsonpath='{.status.sync.status}'=Synced app/revision-demo --timeout=90s
 k -n release-lab get cm build-info -o jsonpath='{.data.revision}'

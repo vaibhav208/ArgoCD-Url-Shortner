@@ -43,3 +43,11 @@ separated revisions. All three namespaces ended with one API Pod per worker.
 
 The test now asks kubectl for an available loopback port and passes it to Python.
 All three smoke tests passed. The manual tunnel can still use 8081.
+
+## Docker restarted with no kind nodes
+
+Docker Desktop listed no containers or images. Existing volumes remained.
+Use the encrypted controller backup and database snapshots for recovery.
+The bootstrap now reads the GitHub repository directly. The local Git server
+is an optional exercise. Restore before smoke testing because the smoke test
+writes a link to each environment.
