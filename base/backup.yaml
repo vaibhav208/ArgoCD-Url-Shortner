@@ -1,0 +1,81 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: backups
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: backup
+spec:
+  schedule: "15 2 * * *"
+  timeZone: Asia/Kolkata
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 600
+      template:
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsUser: 70
+            runAsNonRoot: true
+            fsGroup: 70
+          containers:
+            - name: dump
+              image: postgres:18-alpine
+              envFrom:
+                - secretRef:
+                    name: postgres
+              command: [sh, -ec]
+              args:
+                - |
+                  umask 077
+                  export PGPASSWORD="$POSTGRES_PASSWORD"
+                  file=/backups/$(date -u +%Y%m%dT%H%M%SZ).dump
+                  pg_dump -h db -U "$POSTGRES_USER" -Fc "$POSTGRES_DB" > "$file.tmp"
+                  pg_restore -l "$file.tmp" | grep 'TABLE DATA public links'
+                  mv "$file.tmp" "$file"
+                  find /backups -type f -name '*.dump' -mtime +6 -delete
+              volumeMounts:
+                - name: backups
+                  mountPath: /backups
+          volumes:
+            - name: backups
+              persistentVolumeClaim:
+                claimName: backups
+---
+# Give WaitForFirstConsumer storage a consumer before the first scheduled run.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: prepare-backups
+spec:
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsUser: 70
+        fsGroup: 70
+      containers:
+        - name: check
+          image: postgres:18-alpine
+          command: [test, -w, /backups]
+          volumeMounts:
+            - name: backups
+              mountPath: /backups
+      volumes:
+        - name: backups
+          persistentVolumeClaim:
+            claimName: backups

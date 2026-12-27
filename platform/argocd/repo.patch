@@ -1,0 +1,29 @@
+spec:
+  template:
+    spec:
+      containers:
+        - name: revision
+          image: quay.io/argoproj/argocd:v3.6.7
+          command: [/var/run/argocd/argocd-cmp-server]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 999
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: var-files
+              mountPath: /var/run/argocd
+            - name: plugins
+              mountPath: /home/argocd/cmp-server/plugins
+            - name: revision-plugin
+              mountPath: /home/argocd/cmp-server/config/plugin.yaml
+              subPath: plugin.yaml
+            - name: revision-tmp
+              mountPath: /tmp
+      volumes:
+        - name: revision-plugin
+          configMap:
+            name: revision-plugin
+        - name: revision-tmp
+          emptyDir: {}

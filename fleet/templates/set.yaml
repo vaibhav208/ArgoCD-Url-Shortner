@@ -1,0 +1,43 @@
+{{- if .Values.environments }}
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: shortener
+  namespace: argocd
+spec:
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  generators:
+    - list:
+        elements:
+        {{- range .Values.environments }}
+          - env: {{ . }}
+        {{- end }}
+  template:
+    metadata:
+      name: shortener-{{ `{{env}}` }}
+    spec:
+      project: shortener
+      source:
+        repoURL: {{ .Values.repo | quote }}
+        targetRevision: main
+        path: overlays/{{ `{{env}}` }}
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{ `{{env}}` }}"
+      ignoreDifferences:
+        - group: apps
+          kind: Deployment
+          name: api
+          jsonPointers: [/spec/replicas]
+      syncPolicy:
+        managedNamespaceMetadata:
+          labels:
+            pod-security.kubernetes.io/enforce: baseline
+        automated:
+          selfHeal: true
+          prune: true
+        syncOptions:
+          - CreateNamespace=true
+          - RespectIgnoreDifferences=true
+{{- end }}

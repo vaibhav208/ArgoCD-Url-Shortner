@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: revision-demo
+  namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.lab-ready.lab: ""
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/vaibhav208/ArgoCD-Url-Shortner.git
+    targetRevision: main
+    path: experiments/plugin
+    plugin:
+      name: revision
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: release-lab
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

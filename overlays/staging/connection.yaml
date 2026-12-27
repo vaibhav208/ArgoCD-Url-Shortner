@@ -1,0 +1,15 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  creationTimestamp: null
+  name: connection
+  namespace: staging
+spec:
+  encryptedData:
+    DATABASE_URL: AgALz7Enhmkgy9Lcrqe3dYCpvJq9cKJSrsF1CArS7WaAsGJOQJy407ZYnxGLx8nha/CSNzr/Lz21pphBDsINn3MetLRSNfbdoKDHYmy/jse9cM0alRjVJyO4e43ZpbEIsdiX1EeMSo56N2Jj2zZRBcuhVQFsWQGY92DtT9ox0g1JwVC62Yl3/E+wFx/QzE5P5a4lN00InGVMJL4bs+1EgN4m8snA6KQgRjVRIfQSfz1keT3SryDUHh0W+sMK4CjMBRD9zv/I6lW0WE3/ACLvhVsjiitq/SrazRmi/yD9xyxUZaGugcKiJON5f4w2LCJa+Dc5uT/f3o0jMkbQinKS+4TqdVzyGdi/9/g/CauI7eoT20ZsgO3q2EbrGlvSHL+RD6tDBMhn7yTwktkI3fKB+DduFoPGbuZzS032VAqDPsiwAkZMjmhbwRnuxnTO0FFze71yiXKVf1J3l/0islK2FUjUdM2H+IsiSgR1sNkSrNIDbh6ycGLWqPHO1XaPdvGbnBkhhYl/pynOWimITbwYYCmG9HKFEVnNnUbsIh5CpHY50lUJHIp8Es+Bc7dxzu94zLHYYbCz6ZU1z70/sPjKd10szVGQzFcTAgkBOt8TIwpvgtHORzkJphF8ILHdA8ulXVzlkvklJyqHaqKH9dqJ1cRJw/m2e+EkfyqmcIdWVCBlq+QEtN/az1Crgd/eXqWIND4f0/9K++QvLYepP26a2rxPmp+gPjNaVXNqLCYoMQMYPEq9nSsWPuqKvwMlY8eDc2vMCOHpaVIahWYgCpeGR3o7zSc+HWt/5oTEAnPdHTWIP5qERpZFWzmnmLMwXNCPGmSt4ck=
+  template:
+    metadata:
+      creationTimestamp: null
+      name: connection
+      namespace: staging

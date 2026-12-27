@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shortener-root
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/vaibhav208/ArgoCD-Url-Shortner.git
+      targetRevision: main
+      path: fleet
+      helm:
+        parameters:
+          - name: repo
+            value: https://github.com/vaibhav208/ArgoCD-Url-Shortner.git
+        valueFiles: [$values/bootstrap/environments.yaml]
+    - repoURL: https://github.com/vaibhav208/ArgoCD-Url-Shortner.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true

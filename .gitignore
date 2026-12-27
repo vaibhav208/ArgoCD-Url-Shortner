@@ -1,0 +1,11 @@
+.DS_Store
+.lab-backup/
+*.enc
+*.key
+*.pem
+*.dump
+keys.json
+.env
+*.tmp
+__pycache__/
+node_modules/

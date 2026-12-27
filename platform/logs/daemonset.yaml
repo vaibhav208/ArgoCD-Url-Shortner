@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: worker-logs
+spec:
+  selector:
+    matchLabels:
+      app: worker-logs
+  template:
+    metadata:
+      labels:
+        app: worker-logs
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: collector
+          image: redis:8-alpine
+          command: [sh, -ec]
+          args:
+            - |
+              while true; do
+                for file in /logs/dev_worker-*/worker/*.log; do
+                  if test -f "$file"; then
+                    tail -n 3 -f "$file" &
+                    reader=$!
+                    while test -f "$file"; do sleep 5; done
+                    kill "$reader" || true
+                  fi
+                done
+                sleep 5
+              done
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: logs
+              mountPath: /logs
+              readOnly: true
+      volumes:
+        - name: logs
+          hostPath:
+            path: /var/log/pods
+            type: Directory

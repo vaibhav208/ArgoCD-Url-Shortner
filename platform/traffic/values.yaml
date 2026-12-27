@@ -1,0 +1,21 @@
+service:
+  type: NodePort
+ports:
+  web:
+    nodePort: 30080
+  websecure:
+    nodePort: 30443
+providers:
+  kubernetesIngress:
+    publishedService:
+      enabled: false
+  kubernetesGateway:
+    enabled: true
+gateway:
+  name: lab
+  listeners:
+    web:
+      namespacePolicy:
+        from: All
+additionalArguments:
+  - --providers.kubernetesingress.ingressendpoint.ip=127.0.0.1

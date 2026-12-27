@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: prod
+resources:
+  - postgres.yaml
+  - connection.yaml
+  - ../../base
+images:
+  - name: shortener/api
+    newTag: dev-v1
+  - name: shortener/worker
+    newTag: dev-v1
+  - name: shortener/frontend
+    newTag: dev-v1

@@ -1,0 +1,35 @@
+name: Promote tested images
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: choice
+        required: true
+        options: [staging, prod]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Open a review request without changing main
+        env:
+          TARGET: ${{ inputs.environment }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch="promote/$TARGET-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch -c "$branch"
+          python3 scripts/promote.py "$TARGET"
+          kubectl kustomize "overlays/$TARGET" >/dev/null
+          git diff --quiet && exit 0
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add "overlays/$TARGET/kustomization.yaml"
+          git commit -m "Promote tested images to $TARGET"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --fill

@@ -1,0 +1,13 @@
+data:
+  service.webhook.lab: |
+    url: http://receiver.release-lab.svc:8080
+  template.lab-synced: |
+    webhook:
+      lab:
+        method: POST
+        body: |
+          {"app":"{{.app.metadata.name}}","revision":"{{.app.status.sync.revision}}"}
+  trigger.lab-ready: |
+    - when: app.status?.sync?.status == 'Synced'
+      oncePer: app.status.sync.revision
+      send: [lab-synced]

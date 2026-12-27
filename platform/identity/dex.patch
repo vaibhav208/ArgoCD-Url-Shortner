@@ -1,0 +1,10 @@
+data:
+  url: https://localhost:8090
+  dex.config: |
+    connectors: []
+    enablePasswordDB: true
+    staticPasswords:
+      - email: student@lab.invalid
+        hash: $dex.student.hash
+        username: student
+        userID: 2fa15452-2806-4a9c-81ff-91345cc0ea73

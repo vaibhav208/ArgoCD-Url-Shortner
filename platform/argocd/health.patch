@@ -1,0 +1,12 @@
+data:
+  resource.customizations.health.bitnami.com_SealedSecret: |
+    local h = {status="Progressing", message="Waiting for decryption"}
+    if obj.status and obj.status.conditions then
+      for _,c in ipairs(obj.status.conditions) do
+        if c.type == "Synced" then
+          if c.status == "True" then h.status="Healthy"; h.message="Secret ready"
+          elseif c.status == "False" then h.status="Degraded"; h.message=c.message end
+        end
+      end
+    end
+    return h

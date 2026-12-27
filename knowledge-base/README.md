@@ -1,0 +1,20 @@
+# Knowledge base
+
+Read in this order. Skim the reference tables now; we will revisit each term when we use it.
+
+1. [What we are building](01-what-we-are-building.md)
+2. [How things work](02-how-it-works.md)
+3. [Kubernetes concepts](03-kubernetes-concepts.md)
+4. [Commands](04-kubectl-commands.md)
+5. [Argo CD](05-argocd.md)
+6. [Other tools and concepts](06-tools-and-supporting-concepts.md)
+7. [Roadmap, gaps and setup needs](07-roadmap-and-coverage.md)
+8. [Project phases and progress](08-phases.md)
+9. [Problems faced and fixes](09-problems-log.md)
+10. [Phase 1: the application](10-phase-1-app.md)
+11. [Phase 2: cluster and Argo CD](11-phase-2-cluster-argocd.md)
+12. [Phase 3: first Git deployment](12-phase-3-dev.md)
+13. [Local lab record](13-lab.md)
+14. [Operations and recovery](14-operations.md)
+
+Track verified work in chapter 8 and failures in chapter 9.

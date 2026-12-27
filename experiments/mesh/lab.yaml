@@ -1,0 +1,58 @@
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: strict
+spec:
+  mtls:
+    mode: STRICT
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: echo
+spec:
+  selector: {app: echo}
+  ports:
+    - {name: http, port: 8000}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: echo
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: echo}
+  template:
+    metadata:
+      labels: {app: echo}
+    spec:
+      containers:
+        - name: http
+          image: shortener/api:dev-v1
+          imagePullPolicy: Never
+          command: [python, -m, http.server, "8000", --directory, /tmp]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+spec:
+  containers:
+    - name: probe
+      image: shortener/api:dev-v1
+      imagePullPolicy: Never
+      command: [sleep, infinity]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: plaintext
+  labels:
+    sidecar.istio.io/inject: "false"
+spec:
+  containers:
+    - name: probe
+      image: shortener/api:dev-v1
+      imagePullPolicy: Never
+      command: [sleep, infinity]

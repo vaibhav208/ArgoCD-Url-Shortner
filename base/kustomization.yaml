@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - security.yaml
+  - quota.yaml
+  - proxy.yaml
+  - network.yaml
+  - capacity.yaml
+  - backup.yaml
+  - db.yaml
+  - redis.yaml
+  - migrate.yaml
+  - api.yaml
+  - worker.yaml
+  - frontend.yaml
+configMapGenerator:
+  - name: squid
+    files: [squid.conf]
+  - name: queue
+    literals:
+      - REDIS_URL=redis://redis:6379/0

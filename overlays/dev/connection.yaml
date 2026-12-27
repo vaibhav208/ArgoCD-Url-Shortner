@@ -1,0 +1,15 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  creationTimestamp: null
+  name: connection
+  namespace: dev
+spec:
+  encryptedData:
+    DATABASE_URL: AgB4OYslwLYZ2+i4b2DKR7Qsp6P8BJetnciaMLFStEH0MHKVtsEExQNiMB024pA6cPseka28MkBitGNjrC5eWF97d8NsD15SPlpcZbnGojb+dPCijUtnA+u62nJGnZRFm12wHHze+iPefWjKnnYAFkRNoxZkCrfN2Ywygwi5yS7gH7Epmx016ZmzqVSe2eC9U173tlevpzCqNXLDUOo5hej57bh3MqVdqIxathOr6bijAkXEYzHrvur0M1Q6+k+iWRbZdyH4l8NpOKzHDjdyTwwIuyzL3Td+JD4E/7V+y4YgdTnPjef787I3J4rf2BLtmUSR2O++qcepGubu20NCr3sbONEC/G/DNWlUad886fIvPjAhPYRh3nHwqNyzF12lJnesuBkUPxovUZ1MtQyWnyzhqj6Q561no74FBHZyIwcDwdjVWEt2Q1FPNW9tlj3GvZIGC6TxV7Wzq0WSvIDwESglY8DW4U8cpeTLfDrLO817saKXn98TwaDiHtVsNcZosDo3N1vBQWvcBMY7uhh/Wxqi4LLr2gEEfxo22t8VfKS6VKIxEuzNmYrkCzCtw+FRkNdp/nF1S+90AYSZE2Y7PqkiVllADSfAxjM5OP48Lq7SBmOteH9bLgYDT7X8Y9RhPsmr1OYlonVbzlXVI0maVndG15vHHPMpw5hqQXBWfwdSwM2sJXOhTNB1DdDgtgxOf4naQ3ILkmGayAAt2N3YSyfwBeX+WOha5Iaqctow7zih7hiF1X8byCUuzwlJxdyeXu3qPPN0nJGtLnAcwsBfQ2L/qBxZF0eLra+jE1MXWsxyvpEQRQIA1PMoaC96v3qjUzdfSxU=
+  template:
+    metadata:
+      creationTimestamp: null
+      name: connection
+      namespace: dev

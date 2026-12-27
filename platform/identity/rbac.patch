@@ -1,0 +1,7 @@
+data:
+  scopes: '[groups, email]'
+  policy.csv: |
+    p, role:student, applications, get, shortener/shortener-dev, allow
+    p, role:student, logs, get, shortener/shortener-dev, allow
+    p, role:student, projects, get, shortener, allow
+    g, student@lab.invalid, role:student

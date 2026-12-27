@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: active
+spec:
+  selector: {app: colors}
+  ports: [{port: 8080}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: preview
+spec:
+  selector: {app: colors}
+  ports: [{port: 8080}]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: colors
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: colors
+  strategy:
+    blueGreen:
+      activeService: active
+      previewService: preview
+      autoPromotionEnabled: false
+  template:
+    metadata:
+      labels:
+        app: colors
+        color: blue
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: web
+          image: shortener/api:dev-v1
+          imagePullPolicy: Never
+          command: [python, -m, http.server, "8080", --directory, /tmp]
+          ports:
+            - containerPort: 8080
