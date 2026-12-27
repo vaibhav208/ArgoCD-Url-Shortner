@@ -19,3 +19,6 @@ k patch cm argocd-rbac-cm --patch-file platform/identity/rbac.patch
 k patch cm argocd-cm --patch-file platform/identity/dex.patch
 k rollout restart deployment/argocd-dex-server
 k rollout status deployment/argocd-dex-server --timeout=120s
+# Load the bundled Dex provider after its configuration and signing keys are ready.
+k rollout restart deployment/argocd-server
+k rollout status deployment/argocd-server --timeout=180s

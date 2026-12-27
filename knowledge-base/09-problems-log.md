@@ -51,3 +51,10 @@ Use the encrypted controller backup and database snapshots for recovery.
 The bootstrap now reads the GitHub repository directly. The local Git server
 is an optional exercise. Restore before smoke testing because the smoke test
 writes a link to each environment.
+
+## A fresh Dex login returned to the sign-in screen
+
+Dex accepted the student identity, but the API server tried to fetch the issuer
+configuration through its own loopback interface on port 8090. Restarting the
+API server after the Dex rollout loaded the provider configuration. The Chrome
+test then saw only shortener-dev. The identity script now waits for both rollouts.
